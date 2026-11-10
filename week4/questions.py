@@ -1,3 +1,4 @@
+#Quesrion 1: Mutable vs Immutable Objects
 # --- Mutable: list ---
 my_list = [1, 2, 3]
 print("Original list:", my_list)
@@ -24,3 +25,13 @@ print("new_string:", new_string)
 print("id(new_string):", id(new_string))     # different id → new object
 print("Original still:", my_string)           # unchanged
 print("id(my_string) still:", id(my_string))  # same as before
+
+#Question 3: Shared References and Side Effects
+#Rewrite that avoids the shared mutation:
+numbers = [1, 2, 3]
+values = numbers.copy()   # or numbers[:]  or list(numbers)
+
+values.append(4)
+
+print(numbers)   # [1, 2, 3]
+print(values)    # [1, 2, 3, 4]
