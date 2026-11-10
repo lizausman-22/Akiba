@@ -87,3 +87,29 @@ values.append(4)
 print(numbers)   # [1, 2, 3]
 print(values)    # [1, 2, 3, 4]
 ```
+
+## Question 4: Function Arguments and Mutability
+### Explanatiion
+Output:
+[50, 60, 70, 100]
+Why the original list changes:In Python, function parameters receive a reference to the object that was passed (not a copy).
+
+scores is a mutable list, so items inside the function points to the exact same list object.
+
+items.append(100) therefore mutates that shared object. After the call returns, scores still refers to the modified list, which is why the change is visible outside the function.
+
+### code
+Modified version that does not alter the original list:
+ ```python
+def update_list(items):
+    new_items = items.copy()   # or items[:] or list(items)
+    new_items.append(100)
+    return new_items
+
+
+scores = [50, 60, 70]
+updated = update_list(scores)
+
+print(scores)    # [50, 60, 70]  (unchanged)
+print(updated)   # [50, 60, 70, 100]
+```
