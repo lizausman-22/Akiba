@@ -113,3 +113,34 @@ updated = update_list(scores)
 print(scores)    # [50, 60, 70]  (unchanged)
 print(updated)   # [50, 60, 70, 100]
 ```
+## Question 5: Memory Management and Garbage Collection
+### Explanation
+Python manages memory automatically using a combination of reference counting (primary mechanism) and a cyclic garbage collector (for reference cycles).
+Every object has a reference count tracking how many names/variables/containers point to it.
+When you create an object or bind a name to it, the reference count increases.
+When a name goes out of scope, is reassigned, or is explicitly deleted with del, the reference count decreases.
+As soon as the reference count reaches zero, the object’s memory is deallocated immediately (for most objects).
+The cyclic GC periodically finds groups of objects that refer only to each other (cycles) and collects them even though their individual reference counts are not zero.
+CPython also uses object allocators and free lists for small/common objects to reduce the cost of frequent allocation/deallocation.
+
+### code
+```python
+a = [10, 20, 30]
+print("a =", a)
+
+b = a
+print("b =", b)
+print("a and b are the same object:", a is b)
+
+del a
+print("After del a")
+print("b still works:", b)
+```
+
+What happens when del is used?
+
+del name removes the name from the current namespace and decrements the reference count of the object that name previously referred to. It does not directly free the object’s memory; it only affects the reference count.Does deleting one variable always destroy the object?
+
+No. The object is destroyed only when its reference count reaches zero. In the example above, after del a the list still exists because b continues to hold a reference.What happens when an object is no longer referenced?
+
+When the last reference disappears (reference count becomes 0), the object is immediately eligible for deallocation. CPython frees its memory at that point (for non-cyclic objects). If the object participates in a reference cycle, the cyclic garbage collector will eventually detect and collect it.
