@@ -144,3 +144,25 @@ del name removes the name from the current namespace and decrements the referenc
 No. The object is destroyed only when its reference count reaches zero. In the example above, after del a the list still exists because b continues to hold a reference.What happens when an object is no longer referenced?
 
 When the last reference disappears (reference count becomes 0), the object is immediately eligible for deallocation. CPython frees its memory at that point (for non-cyclic objects). If the object participates in a reference cycle, the cyclic garbage collector will eventually detect and collect it.
+
+
+# Student Marks Manager
+
+## Project Reflection
+
+### 1. Why does modifying a shared reference affect the original list?
+
+Because both variables point to the same list in memory. When we modify the list using one variable, the changes are visible through the other variable too.
+
+### 2. Why does modifying the copied list not affect the original list?
+
+Because the copied list is an independent list stored separately in memory. Changes made to the copied list do not affect the original list.
+
+### 3. What is the difference between equality and identity in Python?
+
+- **Equality (`==`):** Checks whether two objects have the same values.
+- **Identity (`is`):** Checks whether two variables refer to the exact same object in memory.
+
+## Conclusion
+
+This project helped me understand Python lists, mutability, shared references, copying, equality, and identity.
