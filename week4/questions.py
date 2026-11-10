@@ -35,3 +35,19 @@ values.append(4)
 
 print(numbers)   # [1, 2, 3]
 print(values)    # [1, 2, 3, 4]
+
+#Question 4: Function Arguments and Mutability
+#Modified version that does not alter the original list:
+
+def update_list(items):
+    new_items = items.copy()  # or items[:] or list(items)
+    new_items.append(100)
+    return new_items
+
+
+scores = [50, 60, 70]
+updated = update_list(scores)
+
+print(scores) # [50, 60, 70]  (unchanged)
+print(updated) # [50, 60, 70, 100]
+
