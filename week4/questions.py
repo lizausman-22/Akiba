@@ -51,3 +51,14 @@ updated = update_list(scores)
 print(scores) # [50, 60, 70]  (unchanged)
 print(updated) # [50, 60, 70, 100]
 
+#Question 5: Memory Management and Garbage Collection
+a = [10, 20, 30]
+print("a =", a)
+
+b = a
+print("b =", b)
+print("a and b are the same object:", a is b)
+
+del a
+print("After del a")
+print("b still works:", b)
