@@ -62,3 +62,28 @@ Why a and c have same values but different identities:
 a and c both contain [10, 20, 30], so a == c is True
 But they are two different lists created separately, so a is c is False
 b = a means b is just another name for the same list, so a is b is True
+
+
+## Question 3
+### Explanantion
+the output:
+[1, 2, 3, 4]
+[1, 2, 3, 4] 
+in Python, assignment of a mutable object (like a list) does not create a copy.
+
+values = numbers makes both names refer to the same list object in memory.
+
+When you call values.append(4), you are mutating that single shared list.
+
+Because numbers points to the identical object, the change is visible through both names. This is a classic shared-reference / side-effect situation.
+### code
+Rewrite that avoids the shared mutation:
+```python
+numbers = [1, 2, 3]
+values = numbers.copy()   # or numbers[:]  or list(numbers)
+
+values.append(4)
+
+print(numbers)   # [1, 2, 3]
+print(values)    # [1, 2, 3, 4]
+```
